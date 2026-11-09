@@ -9,6 +9,7 @@ else
   MEDIAMIND_HOME="/media/omkar/Storage/MediaMind"
 fi
 export MEDIAMIND_HOME
+export PYTHONPATH="$MEDIAMIND_HOME:${PYTHONPATH:-}"
 
 # Java 21 detection: prefer Storage tools if present, otherwise fall back to system Java 21 / default-java
 if [ -d "/media/omkar/Storage/tools/jdk-21" ]; then
