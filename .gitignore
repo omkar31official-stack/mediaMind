@@ -1,0 +1,40 @@
+# Python environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Temporary files and caches
+temp/
+.tmp/
+.cache/
+*.log
+
+# Jupyter runtime
+.ipython/
+.ipython/
+.jupyter/runtime/
+
+# Data files
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Generated model files
+models/*
+!models/.gitkeep
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
