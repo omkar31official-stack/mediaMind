@@ -39,6 +39,14 @@ def resolve_java_home() -> Path:
 
 
 JAVA_HOME = resolve_java_home()
+os.environ["JAVA_HOME"] = str(JAVA_HOME)
+java_bin = str(JAVA_HOME / "bin")
+if java_bin not in os.environ.get("PATH", ""):
+    os.environ["PATH"] = f"{java_bin}:{os.environ.get('PATH', '')}"
+
+os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
+os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
+os.environ.setdefault("TMPDIR", str(TEMP))
 
 results: list[tuple[str, bool, str]] = []
 

@@ -78,6 +78,40 @@ def ensure_directories() -> None:
         directory.mkdir(parents=True, exist_ok=True)
 
 
+def ensure_spark_environment() -> None:
+    """Ensure runtime environment (Java 21, Python 3.11, loopback IP) is properly configured."""
+    import sys
+
+    # Avoid DNS hostname resolution issues by pinning Spark to localhost
+    os.environ["SPARK_LOCAL_IP"] = "127.0.0.1"
+
+    # Match driver and worker Python to active virtual environment
+    current_python = sys.executable
+    os.environ.setdefault("PYSPARK_PYTHON", current_python)
+    os.environ.setdefault("PYSPARK_DRIVER_PYTHON", current_python)
+
+    # Guarantee Java 21 LTS is used to avoid Java 25 Subject.getSubject incompatibility
+    if not os.environ.get("JAVA_HOME"):
+        for jdk_candidate in [
+            "/media/omkar/Storage/tools/jdk-21",
+            "/usr/lib/jvm/java-21-openjdk-amd64",
+        ]:
+            if Path(jdk_candidate).is_dir():
+                os.environ["JAVA_HOME"] = jdk_candidate
+                break
+
+    if os.environ.get("JAVA_HOME"):
+        java_bin = str(Path(os.environ["JAVA_HOME"]) / "bin")
+        current_path = os.environ.get("PATH", "")
+        if java_bin not in current_path:
+            os.environ["PATH"] = f"{java_bin}:{current_path}"
+
+    # Ensure Matplotlib cache stays on Storage partition
+    mpl_cache = str(TEMP_DIR / "cache" / "matplotlib")
+    os.environ.setdefault("MPLCONFIGDIR", mpl_cache)
+    Path(mpl_cache).mkdir(parents=True, exist_ok=True)
+
+
 def get_spark_session(
     app_name: str = "MediaMind-Ingestion",
     master: str = "local[4]",
@@ -87,13 +121,12 @@ def get_spark_session(
     
     Guarantees:
     - Binds strictly to loopback (127.0.0.1) avoiding name resolution failures.
+    - Uses Java 21 LTS and current virtualenv Python for workers.
     - Directs all scratch, spill, and warehouse files to Media Storage (temp/).
     - Memory configured conservatively to avoid OOM on local hardware.
     """
     ensure_directories()
-
-    # Avoid DNS hostname resolution issues by pinning Spark to localhost
-    os.environ["SPARK_LOCAL_IP"] = "127.0.0.1"
+    ensure_spark_environment()
 
     from pyspark.sql import SparkSession
 
