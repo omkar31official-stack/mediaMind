@@ -15,3 +15,4 @@ def render_html(html_str: str) -> None:
     """
     cleaned = "\n".join(line.strip() for line in textwrap.dedent(html_str).splitlines() if line.strip())
     st.markdown(cleaned, unsafe_allow_html=True)
+

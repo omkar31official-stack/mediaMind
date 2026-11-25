@@ -6,3 +6,6 @@ fileWatcherType = "auto"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+showSidebarNavigation = false

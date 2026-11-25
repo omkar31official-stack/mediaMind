@@ -67,21 +67,20 @@ def render_overview_page() -> None:
             badge="11.5x LIFT",
         )
 
-    st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
+    render_html("<div style='height: 0.75rem;'></div>")
 
     # 2. Main Analytics Charts (Production Timeline & Genre Breakdown)
     c_left, c_right = st.columns([3, 2])
 
     with c_left:
-        st.markdown(
+        render_html(
             f"""
             <div class="mm-card">
                 <div class="mm-section-title">
                     <span>Feature Film Production Trends (1910 – 2025)</span>
                     <span class="mm-badge-neutral">Historical Volume</span>
                 </div>
-            """,
-            unsafe_allow_html=True,
+            """
         )
         timeline_df = get_production_timeline()
         fig_time = go.Figure()
@@ -110,18 +109,17 @@ def render_overview_page() -> None:
         layout["yaxis"]["title"] = "Movie Count"
         fig_time.update_layout(layout)
         st.plotly_chart(fig_time, use_container_width=True, config={"displayModeBar": False})
-        st.markdown("</div>", unsafe_allow_html=True)
+        render_html("</div>")
 
     with c_right:
-        st.markdown(
+        render_html(
             f"""
             <div class="mm-card">
                 <div class="mm-section-title">
                     <span>Top Movie Genres</span>
                     <span class="mm-badge-olive">Production Volume</span>
                 </div>
-            """,
-            unsafe_allow_html=True,
+            """
         )
         genres_df = get_genre_stats().head(8).sort_values("movie_count", ascending=True)
         fig_genre = go.Figure(
@@ -141,25 +139,22 @@ def render_overview_page() -> None:
         g_layout["margin"]["r"] = 40
         fig_genre.update_layout(g_layout)
         st.plotly_chart(fig_genre, use_container_width=True, config={"displayModeBar": False})
-        st.markdown("</div>", unsafe_allow_html=True)
+        render_html("</div>")
 
     # 3. Lower Row (Audience Engagement Tiers & Pipeline Status)
     b_col1, b_col2 = st.columns([1, 1])
 
     with b_col1:
-        st.markdown(
-            f"""
-            <div class="mm-card">
-                <div class="mm-section-title">
-                    <span>Audience Engagement Power-Law</span>
-                    <span class="mm-badge-neutral">Vote Distribution</span>
-                </div>
-                <div style="font-size: 0.8rem; color: {TEXT_SECONDARY}; margin-bottom: 0.75rem;">
-                    Demonstrates severe skew in viewer participation across 351,468 rated films.
-                </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        tier_header = f"""
+        <div class="mm-card">
+            <div class="mm-section-title">
+                <span>Audience Engagement Power-Law</span>
+                <span class="mm-badge-neutral">Vote Distribution</span>
+            </div>
+            <div style="font-size: 0.8rem; color: {TEXT_SECONDARY}; margin-bottom: 0.75rem;">
+                Demonstrates severe skew in viewer participation across 351,468 rated films.
+            </div>
+        """
         vote_tiers = [
             {"tier": "< 50 votes", "count": 157508, "pct": 44.8, "rating": 6.37},
             {"tier": "50 – 249 votes", "count": 94250, "pct": 26.8, "rating": 5.95},
@@ -168,7 +163,7 @@ def render_overview_page() -> None:
             {"tier": "10k – 99,999 votes", "count": 9916, "pct": 2.8, "rating": 6.47},
             {"tier": "100k+ (Hits/Blockbusters)", "count": 2766, "pct": 0.8, "rating": 7.15},
         ]
-        tier_table = """
+        tier_table = tier_header + """
         <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem;">
             <thead>
                 <tr style="border-bottom: 1px solid #2D2D2D; color: #5C5C5B; text-align: left;">
@@ -183,18 +178,18 @@ def render_overview_page() -> None:
         for t in vote_tiers:
             hl = f"color: {ACCENT_LIME}; font-weight: 600;" if "100k" in t["tier"] else ""
             tier_table += f"""
-                <tr style="border-bottom: 1px solid #1E1E1E;">
-                    <td style="padding: 7px 0; color: #F4F4F4; {hl}">{t['tier']}</td>
-                    <td style="padding: 7px 0; text-align: right; color: #9E9F9F;">{t['count']:,}</td>
-                    <td style="padding: 7px 0; text-align: right; color: #9E9F9F;">{t['pct']}%</td>
-                    <td style="padding: 7px 0; text-align: right; font-weight: 600; color: #F4F4F4;">★ {t['rating']}</td>
-                </tr>
+            <tr style="border-bottom: 1px solid #1E1E1E;">
+                <td style="padding: 7px 0; color: #F4F4F4; {hl}">{t['tier']}</td>
+                <td style="padding: 7px 0; text-align: right; color: #9E9F9F;">{t['count']:,}</td>
+                <td style="padding: 7px 0; text-align: right; color: #9E9F9F;">{t['pct']}%</td>
+                <td style="padding: 7px 0; text-align: right; font-weight: 600; color: #F4F4F4;">★ {t['rating']}</td>
+            </tr>
             """
         tier_table += "</tbody></table></div>"
-        st.markdown(tier_table, unsafe_allow_html=True)
+        render_html(tier_table)
 
     with b_col2:
-        st.markdown(
+        render_html(
             f"""
             <div class="mm-card">
                 <div class="mm-section-title">
@@ -202,7 +197,7 @@ def render_overview_page() -> None:
                     <span class="mm-badge-lime">VERIFIED</span>
                 </div>
                 <div style="font-size: 0.8rem; color: {TEXT_SECONDARY}; margin-bottom: 0.75rem;">
-                    Full stack status verified with 49 automated unit and integration tests passing.
+                    Full stack status verified with 69 automated unit and integration tests passing.
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.8rem;">
                     <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #2D2D2D; padding-bottom: 0.4rem;">
@@ -227,7 +222,6 @@ def render_overview_page() -> None:
                     </div>
                 </div>
             </div>
-            """,
-            unsafe_allow_html=True,
+            """
         )
 

@@ -40,16 +40,17 @@ os.environ["MPLCONFIGDIR"] = str(PROJECT_ROOT / "temp" / "cache" / "matplotlib")
 import streamlit as st
 
 from dashboard.components.sidebar import render_sidebar
-from dashboard.pages.about import render_about_page
-from dashboard.pages.actors import render_actors_page
-from dashboard.pages.analytics import render_analytics_page
-from dashboard.pages.directors import render_directors_page
-from dashboard.pages.model_performance import render_model_performance_page
-from dashboard.pages.movies import render_movies_page
-from dashboard.pages.overview import render_overview_page
-from dashboard.pages.people import render_people_page
-from dashboard.pages.predictor import render_predictor_page
+from dashboard.views.about import render_about_page
+from dashboard.views.actors import render_actors_page
+from dashboard.views.analytics import render_analytics_page
+from dashboard.views.directors import render_directors_page
+from dashboard.views.model_performance import render_model_performance_page
+from dashboard.views.movies import render_movies_page
+from dashboard.views.overview import render_overview_page
+from dashboard.views.people import render_people_page
+from dashboard.views.predictor import render_predictor_page
 from dashboard.styles.theme import apply_theme
+from dashboard.styles.animations import inject_animations, render_accent_line
 
 # Page configuration
 st.set_page_config(
@@ -61,9 +62,15 @@ st.set_page_config(
 
 # Apply global dark Haulix styling
 apply_theme()
+# Inject cinematic animation system
+inject_animations()
 
 # Render persistent sidebar navigation
 selected_page = render_sidebar()
+
+# Store selected page in session state for transition system
+if st.session_state.get("_mm_nav_page") != selected_page:
+    st.session_state["_mm_nav_page"] = selected_page
 
 # Page routing
 if selected_page == "Overview":
