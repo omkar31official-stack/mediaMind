@@ -121,7 +121,13 @@ class TestModelsModule(unittest.TestCase):
         self.assertEqual(cm["fp"], 1)
         self.assertEqual(cm["tn"], 2)
         self.assertEqual(cm["total"], 5)
-        self.assertEqual(cm["actual_positive"], 2)
+        self.a[5] Streamlit documentation: docs.streamlit.io
+
+[6] IMDb non-commercial datasets: datasets.imdbws.com
+
+[7] TMDB developer documentation: developer.themoviedb.org/docs
+
+[8] Kaggle datasets: kaggle.com/datasetsssertEqual(cm["actual_positive"], 2)
 
     def test_train_and_evaluate_logistic_regression(self) -> None:
         """Verify Logistic Regression training, tuning, and evaluation."""

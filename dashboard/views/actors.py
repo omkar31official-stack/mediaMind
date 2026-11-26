@@ -132,3 +132,5 @@ def render_actors_page() -> None:
         with target_col:
             render_person_card(p_data)
 
+
+
