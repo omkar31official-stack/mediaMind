@@ -161,5 +161,5 @@ tests/              69 passing unit + integration tests
 All project data lives on the Media Storage partition to avoid filling the root partition:
 
 ```
-/media/omkar/Storage/MediaMind/
+/media/omkar/Storage/MediaMind/ this is just my laptop storage 
 ```
